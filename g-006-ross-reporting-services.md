@@ -102,7 +102,7 @@ misbehaves:
 | Piece | Comes from | Notes |
 |---|---|---|
 | `RRS_SERVICE_URL` | Ross system parameter | 7.x pointed straight at SSRS. 8.0 sets `%webdesktop/reportviewer/`. |
-| `RRS_INSTALL_PATH` | Ross system parameter | The top report-server folder, `Aptean Reports` by default. Written by the deployment tool. |
+| `RRS_INSTALL_PATH` | Ross system parameter | The top report-server folder. The standard report files use `Aptean Reports`. Filled in by the deployment tool. |
 | environment / language | The user's session | One folder per Ross environment, then one per language (en-US, es-ES, zh-CN). |
 | RDL name | The launcher | Some launchers pick between layouts: base or transaction currency, summary or detail, one per costing method. |
 | `rc:Parameters=False` | Fixed | Hides the SSRS parameter bar; Ross has already asked the questions. |
@@ -142,8 +142,7 @@ The print program builds the same kind of URL a launcher does, then `LB_S_L_RRS_
 adds the print settings: the Connect application, the document-list and post-update
 programs, queue, copies, user, PDF and SharePoint flags, and the environment. The RDL's
 datasets do not read SQL; they call the document's Connect retrieve service (for example
-`RS_RETRIEVE_PRINT_PO`) through a Ross data extension installed on the report server, and
-the service's header, line, tax and comment tables are joined into one dataset. When the run
+`RS_RETRIEVE_PRINT_PO`) and list the header, line, tax and comment tables the layout uses. When the run
 finishes, the post-update program flags the documents as printed (for bills of lading, it
 updates the shipping note instead).
 
@@ -171,33 +170,32 @@ where: SSRS report server
 where: FIN and MAN databases
 [ ] Data sources {required} — `RRS_FIN`, `RRS_MAN` and `RRS_FAT` in each environment's Data Sources folder.
 where: SSRS report server
-[ ] Extensions {required} — the Ross and Oracle data extensions and the IAF sign-in extension.
-where: the report server's bin folder and configuration
+[ ] Data extensions {developer} — a Ross one for the printed documents, and an Oracle one when SSRS is older than 2016.
+where: SSRS report server
 ```
 
 Each layer patches on its own: DML is merged and recompiled, an RDL is uploaded over the old
-one, and a procedure is re-run against the database. The deployment tool overwrites every RRS
-procedure when it runs, so keep customized procedures under their own names.
+one, and a procedure is re-run against the database. The deployment tool replaces the standard
+procedures when it runs, so keep customized procedures under their own names.
 
 ## When it breaks
 
 | Symptom | First place to look |
 |---|---|
 | "Item not found" | The URL's folder path: install path, environment, language |
-| A sign-in prompt | Whether the report server is on IAF or Windows sign-in |
+| A sign-in prompt | Whether the report server's own web portal asks that user too. If it does, the cause is its sign-in setup, not RRS |
 | "Cannot create a connection to data source" | The stored credentials on `RRS_FIN`, `RRS_MAN` or `RRS_FAT` |
 | Trial Balance opens Account Detail | A fresh install of the RRS patch swaps `RRS_R_022` and `RRS_R_026`; run the patch again |
 | Works for one user, empty for another | Company security, and whether the report server user matches the Ross user |
-| A document form prints blank | The `RRS_FAT` connection and its Ross user's access to the retrieve service |
+| A document form prints blank | The connection and login stored on `RRS_FAT`, and that login's access to the retrieve service |
 
-> **rule of thumb** — serve the IAF web desktop over HTTPS, and give `RRS_FAT` its own Ross
-> user with only the access the document forms need. The sign-in extension checks the user's
-> web desktop ticket on every report, and every document form runs as that one user.
+> **rule of thumb** — serve the web desktop and the report server over HTTPS, and give the
+> logins stored on the three data sources only the access the reports need.
 
 ## Where this comes from
 
 - The RRS 2.0 installation package: the launcher DML, the menu entries, the RDLs, the SQL
-  Server and Oracle procedures, and the deployment tool.
+  Server and Oracle procedures.
 - Ross ERP 8.0 source: `rrs_s_l_control`, the launchers, `LB_S_L_RRS_URL_MAKER`, the print
   programs, and the 8.0 patch and conversion that set `RRS_SERVICE_URL`, add process type 3 and
   move the seven documents.
