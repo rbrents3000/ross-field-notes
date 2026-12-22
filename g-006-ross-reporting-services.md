@@ -206,4 +206,4 @@ procedure when it runs, so keep customized procedures under their own names.
 The report viewer that 8.0 routes reports through is part of the web desktop, not the RRS
 package, so what it does beyond passing the request to SSRS is not covered here. Every table,
 program and procedure named above is standard Ross ERP; the report-by-report detail is on
-`dd.rossdata.dev/rrs`.
+`rrs.rossdata.dev`.
