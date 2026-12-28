@@ -128,7 +128,7 @@ CONSHP | Contract Shipment | Zero-value shipment of customer-owned stock from th
 
 There's no master, no releases, no agreed cap — each is a single standalone document, and both simply draw down the standard `SALES_ORDER_LINE_QTYS(ORDER_QUANTITY_OUTSTANDING)`, closing when consumed. On CONSHP the price is forced to `0` ("Customer Owned Status"), the part is forced non-taxable, and discounts/promotions are off.
 
-> **caution** — reach for `CONINV` / `CONSHP` expecting a blanket and you'll end up modelling toll manufacturing by accident. They exist to invoice and ship goods the customer already owns — not to hold a quantity-and-price commitment.
+> **caution** — reach for `CONINV` / `CONSHP` expecting a blanket and you'll end up modeling toll manufacturing by accident. They exist to invoice and ship goods the customer already owns — not to hold a quantity-and-price commitment.
 
 ## 03 · Three mechanisms, side by side
 

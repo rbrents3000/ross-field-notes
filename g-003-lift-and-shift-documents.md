@@ -56,7 +56,7 @@ Three consequences follow, and the first two are unusually good news:
 - **Nothing can be orphaned.** No transactional data references a document, so re-pointing the store
   touches nothing. There is genuinely nothing to migrate on the ERP side.
 - **Association is portable.** A document belongs to an order because its columns say so — anything
-  that can write a labelled file makes it appear in the ERP, whether that is a person, a scanner or
+  that can write a labeled file makes it appear in the ERP, whether that is a person, a scanner or
   a job.
 - **Nothing can detect a gap.** Because the ERP records nothing, no part of the estate can tell you
   that a document which *should* exist is missing. That is true today, before any migration.

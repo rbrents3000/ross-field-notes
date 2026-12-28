@@ -171,7 +171,7 @@ grid: Recipe Lines
   30 | Ingredient | RM-SAUCE | Pizza sauce | 20.000 | LB | | |
   ~ Resources
   40 | Machine | MIX-01 | Mixer / make-up line | 0.500 | HR | | |
-  50 | Labour | LAB-PROD | Production labour | 1.000 | HR | | |
+  50 | Labor | LAB-PROD | Production labor | 1.000 | HR | | |
   ~ Outputs
   60 | Product | FG100 | Finished Good 100 | 100.000 | CASE | 100.00 | No | Yes
   70 | By-product | SCRAP7000 | Scrap — costed = FG100 | 5.000 | CASE | 0.00 | Yes | No
@@ -198,7 +198,7 @@ Report the scrap output on the job and it's valued at that "true cost." Because 
 
 ## If you cost on an actual/average type (the "DC" question)
 
-Everything above is the rolled-**standard** path. If the cost type you actually roll into is an actual/average flavour — the "DC" type in your setup — the good news is the trick still works, and for a reason that's easy to miss.
+Everything above is the rolled-**standard** path. If the cost type you actually roll into is an actual/average flavor — the "DC" type in your setup — the good news is the trick still works, and for a reason that's easy to miss.
 
 When the rollup prices an input, where it reads the cost from depends on **both the cost type and whether the input is Make or Buy**:
 
@@ -245,4 +245,4 @@ Worth saying plainly, because it's the thing people go looking for: vanilla Ross
 - `RECIPE_LINES(CREDIT_JOB_WITH_BYPRODUCT / COST_ALLOCATION_PERCENT / FINAL_PRODUCT_FLAG)` — the flags that classify an output.
 - `IC_U_PRODUCT_COST_UPDATE` — the standard cost rollup driver.
 
-One honest caveat. This was read from Ross 8.0 source; the mechanism is standard and unchanged through 8.0.1, though exact line numbers shift by patch level — the stable landmarks are the `COSTING_PROCESS_SPEC` read, the `CREDIT_JOB_WITH_BYPRODUCT` branch, and the `#MAKE_BUY <> MAKE_FLAG AND #COST_TYPE = 3/4` override. Cost types 03/04 are the weighted-average / last-cost flavours; a site names its own types, so map your "DC" to whichever number it carries and read the row above for it.
+One honest caveat. This was read from Ross 8.0 source; the mechanism is standard and unchanged through 8.0.1, though exact line numbers shift by patch level — the stable landmarks are the `COSTING_PROCESS_SPEC` read, the `CREDIT_JOB_WITH_BYPRODUCT` branch, and the `#MAKE_BUY <> MAKE_FLAG AND #COST_TYPE = 3/4` override. Cost types 03/04 are the weighted-average / last-cost flavors; a site names its own types, so map your "DC" to whichever number it carries and read the row above for it.

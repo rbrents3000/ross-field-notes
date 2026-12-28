@@ -215,7 +215,7 @@ line up — RRS quietly sources several from different fields.
 - `LB_S_L_RRS_URL_MAKER` — the Reporting Services sibling; base URL as a call parameter,
   `params=` empty, main procedure from `SYS_GET_DOCUMENT_LIST`.
 
-This is standard Ross 8.0 behaviour read from source; the mechanism is vanilla, though the
+This is standard Ross 8.0 behavior read from source; the mechanism is vanilla, though the
 `.rpt` templates and the print web application itself live off-box on the Crystal server, so
 their configuration (paths, Connect app, service account, environment) is site-specific and
 not visible from the DML.

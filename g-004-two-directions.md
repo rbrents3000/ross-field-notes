@@ -46,7 +46,7 @@ people work in. A sync keeps the two aligned, and a provenance stamp stops them 
 
 **Direction A** copies out of the store into a site you own. It is read-only against the vendor's
 store, so the worst it can do is fall behind — it cannot corrupt anything, and it cannot create
-documents the ERP will not recognise.
+documents the ERP will not recognize.
 
 **Direction B** pushes newly added documents back in, so a person dragging a file into SharePoint
 sees it appear on the order inside the ERP.

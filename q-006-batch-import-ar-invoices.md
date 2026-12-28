@@ -44,7 +44,7 @@ Before building anything, settle one question: **how do these invoices get creat
 
 > **rule of thumb** — don't build an importer until you've ruled out `SOP_SEPARATE_INVOICE_PER_SHIP`. The cheapest integration is the one you configure instead of code.
 
-## 02 · Three doors labelled "batch upload"
+## 02 · Three doors labeled "batch upload"
 
 They look interchangeable from the menu. They are not — each lands in a different ledger.
 
@@ -74,7 +74,7 @@ Ross's AR batch is a **staging area with a posting engine** — exactly the shap
 | `AR_BATCH_TAX_TRANSACTIONS` | **Tax** detail per transaction |
 | `AR_TRANSACTIONS` | The **live** AR ledger — written by the post program, never by you |
 
-> **caution** — pick the right *shape* of invoice first. The AR batch creates **financial open items**: a customer, an amount, tax, terms, a description, and a GL distribution. That's exactly right for a flat non-stock charge — a fee, a service, a monthly management charge. If your invoice instead needs itemised **non-stock lines** — quantities, unit prices, per-line tax — that's the **AR Sales Invoice** (`ar_u_invoice`, non-stock lines via `LINE_TYPE_NONSTOCK`), which posts to `AR_TRANSACTIONS` directly. The batch won't hold line detail; the Sales Invoice has no bulk loader. Know which one your "invoice" really is before you build.
+> **caution** — pick the right *shape* of invoice first. The AR batch creates **financial open items**: a customer, an amount, tax, terms, a description, and a GL distribution. That's exactly right for a flat non-stock charge — a fee, a service, a monthly management charge. If your invoice instead needs itemized **non-stock lines** — quantities, unit prices, per-line tax — that's the **AR Sales Invoice** (`ar_u_invoice`, non-stock lines via `LINE_TYPE_NONSTOCK`), which posts to `AR_TRANSACTIONS` directly. The batch won't hold line detail; the Sales Invoice has no bulk loader. Know which one your "invoice" really is before you build.
 
 ```steps
 1 | Stage the invoices in a batch

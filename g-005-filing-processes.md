@@ -101,7 +101,7 @@ exception queue silent in exactly the case it exists to report.
 
 Direction A. Enumerates the container, drops anything the other direction wrote *before* the loop
 starts, and creates an item carrying the keys plus a link. Read-only against the vendor's store, so
-it cannot corrupt anything or create documents the ERP will not recognise.
+it cannot corrupt anything or create documents the ERP will not recognize.
 
 Paging is a **bounded Count loop**, not a "repeat until empty". The Loop module offers exactly five
 sources — Datasection, Per Recipient, Count, XPath and JSON — and none of them is a while-loop, so
@@ -191,7 +191,7 @@ describes a shape that looks right on a canvas and then fails without an error.
 - **Concurrent branches run twice.** A module three concurrent branches point at executes
   three times, each carrying only its own branch's sections. Mutually exclusive conditional arms are
   the exception — only one runs, so they may share one Return. *Also inferred from the documented
-  split behaviour rather than from an observed case.*
+  split behavior rather than from an observed case.*
 - **One parameter, one section kind.** Message sections and data sections are declared
   separately, so a subroutine returning both needs two OUT parameters.
 - **Two ways to send a file.** Over SOAP the file is base64-encoded
